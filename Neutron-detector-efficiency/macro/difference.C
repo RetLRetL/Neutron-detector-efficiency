@@ -7,9 +7,9 @@
 
 void difference()
 {
-    // Открываем файлы
-    TFile *file1 = TFile::Open("geantonly.root", "READ");
-    TFile *file2 = TFile::Open("freya.root", "READ");
+    // Open files
+    TFile *file1 = TFile::Open("simulation_results_geant.root", "READ");
+    TFile *file2 = TFile::Open("simulation_results_freya.root", "READ");
 
     if (!file1 || file1->IsZombie() ||
         !file2 || file2->IsZombie()) {
@@ -17,7 +17,7 @@ void difference()
         return;
     }
 
-    // Получаем гистограммы
+    // Retrieve histograms
     TH1 *source1 = nullptr;
     TH1 *source2 = nullptr;
 
@@ -29,7 +29,7 @@ void difference()
         return;
     }
 
-    // Клонируем гистограммы, чтобы отвязать их от файлов
+    // Clone histograms to detach them from files
     TH1 *hist1 = (TH1*)source1->Clone("hist_geant");
     TH1 *hist2 = (TH1*)source2->Clone("hist_freya");
 
@@ -39,10 +39,10 @@ void difference()
     file1->Close();
     file2->Close();
 
-    // Создаём холст
+    // Create canvas
     TCanvas *canvas = new TCanvas("canvas", "Efficiency comparison", 900, 700);
 
-    // Маркеры и их цвета
+    // Markers and their colors
     hist1->SetLineColor(kBlue);
     hist1->SetMarkerColor(kBlue);
 
@@ -55,15 +55,15 @@ void difference()
     hist1->SetMarkerSize(0.8);
     hist2->SetMarkerSize(0.8);
 
-    // Сначала рисуем контуры
+    // Draw contours first
     hist1->Draw("HIST");
     hist2->Draw("HIST SAME");
 
-    // Затем погрешности
+    // Then draw error bars
     hist1->Draw("E1 SAME");
     hist2->Draw("E1 SAME");
 
-    // Легенда
+    // Legend
     TLegend *legend = new TLegend(0.55, 0.75, 0.88, 0.88);
 
     legend->AddEntry(hist1, "With Geant4 Cf-decay", "lep");
@@ -71,7 +71,7 @@ void difference()
 
     legend->Draw();
 
-    canvas->SetLogy();
+//    canvas->SetLogy();
 
     canvas->Update();
 }

@@ -12,7 +12,7 @@
 // ============================================================================
 
 const char* EXECUTABLE = "./main";
-const char* OUTPUT_FILE = "simulation_results_geant.root";
+const char* OUTPUT_FILE = "simulation_results_freya.root";
 
 const int START_THICKNESS_CM = 1;
 const int END_THICKNESS_CM   = 45;

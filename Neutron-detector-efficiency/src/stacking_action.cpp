@@ -25,8 +25,8 @@ G4ClassificationOfNewTrack StackingAction::ClassifyNewTrack(
     if (Settings::GENERATION_MODE == Settings::GenerationMode::GEANT &&
         track->GetParentID() != 0)
     {
-        // Осколки деления — это тяжёлые ионы (масса > 4, т.е. тяжелее альфа-частицы),
-        // рождённые при распаде первичного ядра Cf-252.
+        // Fission fragments are heavy ions (mass > 4, i.e., heavier than an alpha particle)
+        // produced by the decay of the primary Cf-252 nucleus.
         const auto* ion = dynamic_cast<const G4Ions*>(track->GetDefinition());
         if (ion && ion->GetAtomicMass() > 4)
         {

@@ -10,7 +10,7 @@
 // SETTINGS
 // ============================================================================
 
-const char* INPUT_FILE = "simulation_results_geant.root";
+const char* INPUT_FILE = "results/simulation_results_freya.root";
 
 const char* TREE_NAME = "results";
 
@@ -173,7 +173,7 @@ void plot_efficiency()
             xMax
         );
 
-    histogram->SetStats(false);
+    histogram->SetStats(false);  
 
     // ------------------------------------------------------------------------
     // Read tree

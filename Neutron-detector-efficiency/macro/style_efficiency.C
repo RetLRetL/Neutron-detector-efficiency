@@ -17,7 +17,7 @@ void style_efficiency()
     // ========================================================================
 
     const char* INPUT_FILE =
-        "simulation_results_geant.root";
+        "simulation_results_freya.root";
 
     const char* SOURCE_HISTOGRAM =
         "Efficiency";
@@ -165,14 +165,14 @@ void style_efficiency()
     // Histogram appearance
     // ========================================================================
 
-    histogram->SetFillColor(kBlue);
+    histogram->SetFillColor(kRed);
     histogram->SetFillStyle(1001);
 
-    // Не рисуем контур самой гистограммы.
-    histogram->SetLineColor(kBlue);
+    // Do not draw the histogram outline itself.
+    histogram->SetLineColor(kRed);
     histogram->SetLineWidth(1);
 
-    // Точек нет.
+    // No points.
     histogram->SetMarkerStyle(0);
     histogram->SetMarkerSize(0);
 

@@ -14,11 +14,11 @@
 // SETTINGS
 // ============================================================================
 
-const int PE_THICKNESS_CM = 1;
-const int EVENTS_PER_RUN = 2000;
+const int PE_THICKNESS_CM = 5;
+const int EVENTS_PER_RUN = 10000;
 
 const char* EXECUTABLE = "./main";
-const char* OUTPUT_FILE = "neutron_spectra.root";
+const char* OUTPUT_FILE = "results/neutron_spectra_freya.root";
 
 // ============================================================================
 // ENERGY PARSER

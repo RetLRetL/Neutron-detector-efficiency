@@ -30,7 +30,7 @@ namespace Settings
 
     // Change this one line to switch between the original Geant4 decay and
     // FREYA-generated spontaneous fission products.
-    inline constexpr GenerationMode GENERATION_MODE = GenerationMode::GEANT;
+    inline constexpr GenerationMode GENERATION_MODE = GenerationMode::FREYA;
 
     // User RDM data file that forces Cf-252 to undergo spontaneous fission.
     // The path is relative to the project working directory. It can be
@@ -45,7 +45,7 @@ namespace Settings
     // caused the first detectable 3He(n,p)3H reaction for each sourceID.
     // Set to true, rebuild, and run energy_parce.C to collect the spectrum.
     // Keep false during efficiency scans to avoid filling the console output.
-    inline constexpr bool OUTPUT_DETECTED_NEUTRON_ENERGIES = false;
+    inline constexpr bool OUTPUT_DETECTED_NEUTRON_ENERGIES = true;
 
     // Enable / disable measurement of BeamOn execution time.
     inline constexpr bool ENABLE_TIMING = false;
